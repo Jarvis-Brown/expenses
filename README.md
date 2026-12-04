@@ -10,6 +10,7 @@ Honey Split currently includes:
 
 - Add shared expenses
 - Edit and delete expenses
+- Sort expenses by date, title, or amount
 - Assign an expense to the person who paid
 - Save expense data with localStorage
 - Group expenses by month and year

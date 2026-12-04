@@ -38,6 +38,7 @@ export const transactionNumAll = document.querySelector(
 // add expenses
 
 export const addTransactionBtn = document.querySelector(".add-transaction-btn");
+export const sortControl = document.querySelector(".sort-control");
 export const saveTransactionBtn = document.querySelector(
     ".save-transaction-btn",
 );

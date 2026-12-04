@@ -12,6 +12,16 @@ import {
 import { openEditExpenseModal } from "./modal.js";
 import { saveExpenses } from "./storage.js";
 
+const expenseSortComparators = {
+    "date-desc": (a, b) => b.date.localeCompare(a.date),
+    "date-asc": (a, b) => a.date.localeCompare(b.date),
+    "title-asc": (a, b) => a.title.localeCompare(b.title),
+    "title-desc": (a, b) => b.title.localeCompare(a.title),
+    "amount-asc": (a, b) => a.amount - b.amount,
+    "amount-desc": (a, b) => b.amount - a.amount,
+};
+let activeExpenseSortOrder = "date-desc";
+
 export const groupExpenseYearMonth = () => {
     // groups the expenses by month and year. cuts off the day
     // Returns an object where each key is a month (YYYY-MM)
@@ -29,13 +39,22 @@ export const groupExpenseYearMonth = () => {
 export const renderMonthExpenses = (monthKey) => {
     // renders the month expense list
     const groupedExpenses = groupExpenseYearMonth();
-    const monthExpenses = groupedExpenses[monthKey] || [];
+    const monthExpenses = (groupedExpenses[monthKey] || []).slice();
+    monthExpenses.sort(expenseSortComparators[activeExpenseSortOrder]);
 
     expenseList.innerHTML = ""; // Clear the current expense list before rendering.
 
     monthExpenses.forEach((expense) => {
         createExpenseElement(expense);
     });
+};
+
+export const setExpenseSortOrder = (sortOrder) => {
+    if (!Object.hasOwn(expenseSortComparators, sortOrder)) {
+        throw new TypeError(`Unsupported expense sort order: ${sortOrder}`);
+    }
+
+    activeExpenseSortOrder = sortOrder;
 };
 
 const createExpenseElement = (expense) => {

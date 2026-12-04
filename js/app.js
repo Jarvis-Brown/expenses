@@ -11,6 +11,7 @@ import {
     calculateAllExpenses,
     calculateMonthlyBalance,
     calculateMonthlyNetBalance,
+    setExpenseSortOrder,
 } from "./expenses.js";
 import {
     closeBtn,
@@ -33,6 +34,7 @@ import {
     settleUpBtn,
     logoImg,
     dropArrow,
+    sortControl,
 } from "./dom.js";
 import { expenseArray, editMode, selectedExpenseId } from "./state.js";
 import { saveExpenses, loadExpenses } from "./storage.js";
@@ -102,6 +104,17 @@ logoImg.addEventListener("click", function () {
 addTransactionBtn.addEventListener("click", function () {
     // shows transaction modal when button clicked
     showModal();
+});
+
+sortControl.addEventListener("change", () => {
+    const selectedSort = sortControl.querySelector(
+        'input[name="expense-sort"]:checked',
+    );
+    if (!selectedSort) return;
+
+    setExpenseSortOrder(selectedSort.value);
+    sortControl.open = false;
+    renderMonthExpenses(activeMonthKey);
 });
 
 closeBtn.addEventListener("click", function () {
