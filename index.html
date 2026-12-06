@@ -15,18 +15,21 @@
                 <img
                     class="logo"
                     src="/images/honey_split.png"
-                    alt="your image"
+                    alt="Honey Split"
                 />
                 <h3 class="user-nav-image dark-text">Our Expenses</h3>
             </div>
 
-            <h1 id="title" class="dark-text">Honey Split</h1>
+            <h1 id="title" class="dark-text">
+                <img class="brand-mark" src="/images/honey_split.png" alt="" />
+                Honey Split
+            </h1>
 
-            <div class="hamburger hidden">
+            <!--<div class="hamburger" aria-hidden="true">
                 <div class="line1 line"></div>
                 <div class="line2 line"></div>
                 <div class="line3 line"></div>
-            </div>
+            </div>-->
         </div>
 
         <!--
@@ -46,7 +49,7 @@
 
         <div class="group-transaction-bg">
             <div class="group-transaction-main">
-                <div class="user-img-name-transaction">
+                <div class="user-img-name-transaction user-left">
                     <div class="avatar-border">
                         <img
                             class="user-image-transaction user-left-img"
@@ -83,18 +86,6 @@
                             Settle Up
                         </button>
                     </div>
-
-                    <div class="transaction-box">
-                        <h4 class="transactions-all text-margin">
-                            Total transactions:
-                            <span class="transactions-num-all"></span>
-                        </h4>
-
-                        <h4 class="total-spent text-margin">
-                            Total spent:
-                            <span class="total-spent-num-all"></span>
-                        </h4>
-                    </div>
                 </div>
 
                 <div class="right-side-user hidden-display">
@@ -107,7 +98,7 @@
                     />
                 </div>
 
-                <div class="user-img-name-transaction">
+                <div class="user-img-name-transaction user-right">
                     <div class="avatar-border">
                         <img
                             class="user-image-transaction user-right-img"
@@ -119,6 +110,18 @@
                     <h2 class="text-margin user-main-img user-name_transaction">
                         Partner 2
                     </h2>
+                </div>
+
+                <div class="all-transaction-stats">
+                    <h4 class="transactions-all text-margin">
+                        Total transactions
+                        <span class="transactions-num-all"></span>
+                    </h4>
+
+                    <h4 class="total-spent text-margin">
+                        Total spent
+                        <span>$<span class="total-spent-num-all"></span></span>
+                    </h4>
                 </div>
             </div>
         </div>
@@ -216,117 +219,138 @@
             </h5>
 
             <div class="transaction-group-bg">
-                <div class="transaction-actions">
-                    <button type="button" class="btn add-transaction-btn">
-                        + Add transaction
-                    </button>
-
-                    <details class="sort-control">
-                        <summary class="btn sort-button">
-                            Sort by <span aria-hidden="true">↕</span>
-                        </summary>
-                        <div class="sort-menu" role="group" aria-label="Sort expenses">
-                            <label class="sort-option">
-                                <input
-                                    type="radio"
-                                    name="expense-sort"
-                                    value="date-desc"
-                                    checked
-                                />
-                                <span>Date: Newest first</span>
-                                <span class="sort-check" aria-hidden="true">✓</span>
-                            </label>
-                            <label class="sort-option">
-                                <input
-                                    type="radio"
-                                    name="expense-sort"
-                                    value="date-asc"
-                                />
-                                <span>Date: Oldest first</span>
-                                <span class="sort-check" aria-hidden="true">✓</span>
-                            </label>
-                            <label class="sort-option">
-                                <input
-                                    type="radio"
-                                    name="expense-sort"
-                                    value="title-asc"
-                                />
-                                <span>Alphabetical: A–Z</span>
-                                <span class="sort-check" aria-hidden="true">✓</span>
-                            </label>
-                            <label class="sort-option">
-                                <input
-                                    type="radio"
-                                    name="expense-sort"
-                                    value="title-desc"
-                                />
-                                <span>Alphabetical: Z–A</span>
-                                <span class="sort-check" aria-hidden="true">✓</span>
-                            </label>
-                            <label class="sort-option">
-                                <input
-                                    type="radio"
-                                    name="expense-sort"
-                                    value="amount-asc"
-                                />
-                                <span>Amount: Low to high</span>
-                                <span class="sort-check" aria-hidden="true">✓</span>
-                            </label>
-                            <label class="sort-option">
-                                <input
-                                    type="radio"
-                                    name="expense-sort"
-                                    value="amount-desc"
-                                />
-                                <span>Amount: High to low</span>
-                                <span class="sort-check" aria-hidden="true">✓</span>
-                            </label>
-                        </div>
-                    </details>
-                </div>
-
                 <div class="transaction-all-info-group">
                     <div class="transaction-top-group">
-                        <div class="month-filter">
-                            <button
-                                type="button"
-                                class="month-year text-margin transaction-top-group-margin"
-                            >
-                                <span class="month-year-select"></span>
-                                <span class="drop-arrow">▼</span>
-                            </button>
+                        <div class="transaction-filters">
+                            <div class="month-filter">
+                                <button
+                                    type="button"
+                                    class="month-year text-margin transaction-top-group-margin"
+                                >
+                                    <span class="month-year-select"></span>
+                                    <span class="drop-arrow">▼</span>
+                                </button>
 
-                            <div class="month-year-picker hidden">
-                                <select id="year-select">
-                                    <option value="">Select year</option>
-                                </select>
+                                <div class="month-year-picker hidden">
+                                    <select id="year-select">
+                                        <option value="">Select year</option>
+                                    </select>
 
-                                <select id="month-select">
-                                    <option value="">Select month</option>
-                                </select>
+                                    <select id="month-select">
+                                        <option value="">Select month</option>
+                                    </select>
+                                </div>
                             </div>
+
+                            <details class="sort-control">
+                                <summary class="btn sort-button">
+                                    Sort <span aria-hidden="true">↕</span>
+                                </summary>
+                                <div
+                                    class="sort-menu"
+                                    role="group"
+                                    aria-label="Sort expenses"
+                                >
+                                    <label class="sort-option">
+                                        <input
+                                            type="radio"
+                                            name="expense-sort"
+                                            value="date-desc"
+                                            checked
+                                        />
+                                        <span>Date: Newest first</span>
+                                        <span
+                                            class="sort-check"
+                                            aria-hidden="true"
+                                            >✓</span
+                                        >
+                                    </label>
+                                    <label class="sort-option">
+                                        <input
+                                            type="radio"
+                                            name="expense-sort"
+                                            value="date-asc"
+                                        />
+                                        <span>Date: Oldest first</span>
+                                        <span
+                                            class="sort-check"
+                                            aria-hidden="true"
+                                            >✓</span
+                                        >
+                                    </label>
+                                    <label class="sort-option">
+                                        <input
+                                            type="radio"
+                                            name="expense-sort"
+                                            value="title-asc"
+                                        />
+                                        <span>Alphabetical: A–Z</span>
+                                        <span
+                                            class="sort-check"
+                                            aria-hidden="true"
+                                            >✓</span
+                                        >
+                                    </label>
+                                    <label class="sort-option">
+                                        <input
+                                            type="radio"
+                                            name="expense-sort"
+                                            value="title-desc"
+                                        />
+                                        <span>Alphabetical: Z–A</span>
+                                        <span
+                                            class="sort-check"
+                                            aria-hidden="true"
+                                            >✓</span
+                                        >
+                                    </label>
+                                    <label class="sort-option">
+                                        <input
+                                            type="radio"
+                                            name="expense-sort"
+                                            value="amount-asc"
+                                        />
+                                        <span>Amount: Low to high</span>
+                                        <span
+                                            class="sort-check"
+                                            aria-hidden="true"
+                                            >✓</span
+                                        >
+                                    </label>
+                                    <label class="sort-option">
+                                        <input
+                                            type="radio"
+                                            name="expense-sort"
+                                            value="amount-desc"
+                                        />
+                                        <span>Amount: High to low</span>
+                                        <span
+                                            class="sort-check"
+                                            aria-hidden="true"
+                                            >✓</span
+                                        >
+                                    </label>
+                                </div>
+                            </details>
                         </div>
+
+                        <button type="button" class="btn add-transaction-btn">
+                            + Add transaction
+                        </button>
 
                         <div class="total-spent-expenses-group">
                             <h5
-                                class="total-spent-month text-margin transaction-top-group-margin"
-                            >
-                                <span class="total-spent-num-group">
-                                    <span>$</span
-                                    ><span class="total-spent-num-month"></span>
-                                </span>
-                                total spent
-                            </h5>
-
-                            <div
-                                class="line line-transaction transaction-top-group-margin"
-                            ></div>
-
-                            <h5
                                 class="total-expenses-month text-margin transaction-top-group-margin"
                             >
+                                <span class="total-spent-num-group">
+                                    $<span class="total-spent-num-month"></span>
+                                </span>
+                                Month Total
+                                <span
+                                    class="line line-transaction transaction-top-group-margin"
+                                ></span>
                                 <span class="total-expense-month-num"></span>
-                                expenses
+                                Expenses
                             </h5>
                         </div>
                     </div>
